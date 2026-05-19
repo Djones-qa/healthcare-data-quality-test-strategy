@@ -2,9 +2,10 @@ name: CI — Healthcare Data Quality
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main, master, develop]
   pull_request:
-    branches: [main]
+    branches: [main, master]
+  workflow_dispatch:
 
 env:
   PYTHON_VERSION: "3.11"
