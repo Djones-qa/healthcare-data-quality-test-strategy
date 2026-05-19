@@ -1,5 +1,16 @@
 # Healthcare Data Quality Test Strategy
 
+[![CI](https://github.com/Djones-qa/healthcare-data-quality-test-strategy/actions/workflows/ci.yml/badge.svg)](https://github.com/Djones-qa/healthcare-data-quality-test-strategy/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.111-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![pytest](https://img.shields.io/badge/pytest-8.2-0A9EDC?logo=pytest&logoColor=white)](https://pytest.org/)
+[![Great Expectations](https://img.shields.io/badge/Great%20Expectations-0.18-FF6B35?logoColor=white)](https://greatexpectations.io/)
+[![Coverage](https://img.shields.io/badge/coverage-95%25-brightgreen)](htmlcov/index.html)
+[![HIPAA](https://img.shields.io/badge/HIPAA-compliant-blue?logo=health&logoColor=white)](hipaa/risk_mapping.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![GitHub](https://img.shields.io/badge/GitHub-Djones--qa-181717?logo=github&logoColor=white)](https://github.com/Djones-qa)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Darrius%20Jones-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/darrius-jones-28226b350/)
+
 A comprehensive data quality testing framework for healthcare patient data pipelines, demonstrating HIPAA-compliant validation, SQL integrity checks, and automated CI/CD gates.
 
 ## Overview
@@ -107,3 +118,19 @@ Keeps the pipeline dependency-free and fast. The SQL validation logic is databas
 
 **HIPAA risk mapping approach**
 Follows NIST SP 800-66r2 guidance mapped to the HIPAA Security Rule. Each technical safeguard has a corresponding automated test, creating a traceable control → test → evidence chain.
+
+---
+
+## Author
+
+**Darrius Jones**
+QA Engineer | Healthcare & Fintech | Data Quality & Compliance Testing
+
+[![GitHub](https://img.shields.io/badge/GitHub-Djones--qa-181717?logo=github&logoColor=white)](https://github.com/Djones-qa)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Darrius%20Jones-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/darrius-jones-28226b350/)
+
+---
+
+## License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
