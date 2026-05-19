@@ -1,0 +1,47 @@
+name: patient_pipeline_checkpoint
+config_version: 1.0
+
+# ---------------------------------------------------------------------------
+# Great Expectations Checkpoint
+# Runs the patient_data_suite against the latest pipeline output.
+# Triggered by CI after each ingestion pipeline run.
+# ---------------------------------------------------------------------------
+
+class_name: SimpleCheckpoint
+run_name_template: "%Y%m%d-%H%M%S-patient-pipeline"
+
+validations:
+  - batch_request:
+      datasource_name: patient_pipeline_datasource
+      data_connector_name: default_inferred_data_connector_name
+      data_asset_name: patient_data
+      data_connector_query:
+        index: -1   # most recent batch
+    expectation_suite_name: patient_data_suite
+
+action_list:
+  # Store validation results
+  - name: store_validation_result
+    action:
+      class_name: StoreValidationResultAction
+
+  # Update Data Docs (HTML report)
+  - name: update_data_docs
+    action:
+      class_name: UpdateDataDocsAction
+      site_names:
+        - local_site
+
+  # Slack notification on failure (configure webhook in env)
+  - name: send_slack_notification_on_failure
+    action:
+      class_name: SlackNotificationAction
+      slack_webhook: ${SLACK_WEBHOOK_URL}
+      notify_on: failure
+      renderer:
+        module_name: great_expectations.render.renderer.slack_renderer
+        class_name: SlackRenderer
+
+evaluation_parameters: {}
+
+runtime_configuration: {}

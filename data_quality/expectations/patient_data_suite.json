@@ -1,0 +1,171 @@
+{
+  "data_asset_type": null,
+  "expectation_suite_name": "patient_data_suite",
+  "expectations": [
+    {
+      "expectation_type": "expect_table_columns_to_match_ordered_list",
+      "kwargs": {
+        "column_list": [
+          "patient_id",
+          "mrn",
+          "facility_id",
+          "blood_type",
+          "source_system",
+          "temperature_c",
+          "heart_rate_bpm",
+          "systolic_bp",
+          "diastolic_bp",
+          "spo2_pct",
+          "weight_kg",
+          "height_cm"
+        ]
+      },
+      "meta": {
+        "notes": "Schema contract — column order must match pipeline output"
+      }
+    },
+    {
+      "expectation_type": "expect_table_row_count_to_be_between",
+      "kwargs": {
+        "min_value": 1,
+        "max_value": 1000000
+      },
+      "meta": {}
+    },
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": { "column": "patient_id" },
+      "meta": { "notes": "Primary key — never null" }
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_unique",
+      "kwargs": { "column": "patient_id" },
+      "meta": {}
+    },
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": { "column": "mrn" },
+      "meta": {}
+    },
+    {
+      "expectation_type": "expect_column_values_to_match_regex",
+      "kwargs": {
+        "column": "mrn",
+        "regex": "^MRN-[A-Z0-9]+$"
+      },
+      "meta": { "notes": "MRN format: MRN- prefix followed by uppercase alphanumeric" }
+    },
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": { "column": "facility_id" },
+      "meta": {}
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_in_set",
+      "kwargs": {
+        "column": "facility_id",
+        "value_set": ["FAC-001", "FAC-002", "FAC-003"]
+      },
+      "meta": { "notes": "Update value_set when new facilities are onboarded" }
+    },
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": { "column": "source_system" },
+      "meta": {}
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_in_set",
+      "kwargs": {
+        "column": "source_system",
+        "value_set": ["EHR-EPIC", "EHR-CERNER", "EHR-MEDITECH", "EHR-ALLSCRIPTS"]
+      },
+      "meta": {}
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "temperature_c",
+        "min_value": 30.0,
+        "max_value": 45.0
+      },
+      "meta": { "notes": "Physiological range: 30–45°C" }
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "heart_rate_bpm",
+        "min_value": 20,
+        "max_value": 300
+      },
+      "meta": {}
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "systolic_bp",
+        "min_value": 50,
+        "max_value": 300
+      },
+      "meta": {}
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "diastolic_bp",
+        "min_value": 20,
+        "max_value": 200
+      },
+      "meta": {}
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "spo2_pct",
+        "min_value": 50.0,
+        "max_value": 100.0
+      },
+      "meta": { "notes": "SpO2 > 100% is physically impossible" }
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "weight_kg",
+        "min_value": 0.5,
+        "max_value": 700.0
+      },
+      "meta": {}
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "height_cm",
+        "min_value": 20.0,
+        "max_value": 280.0
+      },
+      "meta": {}
+    },
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": {
+        "column": "blood_type",
+        "mostly": 0.70
+      },
+      "meta": { "notes": "Blood type is optional — allow up to 30% null" }
+    },
+    {
+      "expectation_type": "expect_column_proportion_of_unique_values_to_be_between",
+      "kwargs": {
+        "column": "mrn",
+        "min_value": 0.99
+      },
+      "meta": { "notes": "MRNs should be nearly all unique in a single-facility export" }
+    }
+  ],
+  "ge_cloud_id": null,
+  "meta": {
+    "great_expectations_version": "0.18.x",
+    "suite_notes": "Patient data quality expectations for the ingestion pipeline. Run via CI checkpoint on every pipeline execution.",
+    "owner": "data-quality-team",
+    "last_updated": "2024-01-15"
+  }
+}
